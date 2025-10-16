@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting Visualizer✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Poiret+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Floating/info panel now placed inline (below viz). Visible when user scrolls */
+    .floating-bar {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: rgba(15, 23, 42, 0.95); /* slate-900-ish */
+      color: #e6eef8;
+      border: 1px solid rgba(148,163,184,0.06);
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.35);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin: 18px auto 6px;
+    }
+    .floating-bar .float-left { flex: 1 1 60%; text-align: left; }
+    .floating-bar .float-right { flex: 0 0 40%; min-width:150px; text-align: left; }
+    .floating-bar h4 { margin:0 0 8px 0; font-size:14px; color:#fff; }
+    .floating-bar p { margin:0 0 6px 0; font-size:13px; color:var(--muted,#cbd5e1); line-height:1.25; }
+    .floating-bar table { width:100%; border-collapse:collapse; font-size:13px; color:var(--muted,#cbd5e1); }
+    .floating-bar td, .floating-bar th { padding:6px 6px; border-bottom:1px dashed rgba(148,163,184,0.04); }
+    .floating-bar thead th { font-weight:700; color:#fff; font-size:12px; text-align:left; padding-bottom:8px; }
+    @media (max-width:900px){
+      .floating-bar { flex-direction: column; gap:8px; padding:12px; width: calc(100% - 32px); }
+      .floating-bar .float-right { min-width:0; }
+    }
+  </style>
+  </head>
+<body class="theme-night">
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon" aria-hidden="true">✨</div>
+      <div class="brand-title">Sort Visualizer</div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item" data-algo="home">Home</button>
+      <button class="nav-item" data-algo="bubble">Bubble Sort</button>
+      <button class="nav-item" data-algo="insertion">Insertion Sort</button>
+      <button class="nav-item" data-algo="selection">Selection Sort</button>
+      <button class="nav-item" data-algo="merge">Merge Sort</button>
+      <button class="nav-item" data-algo="quick">Quick Sort</button>
+    </nav>
+    <div class="sidebar-footer">
+      <small>Dark theme • Vanilla JS</small>
+    </div>
+  </aside>
+
+  <header class="site-header dark">
+    <button id="hamburger" class="hamburger" aria-label="Open navigation" title="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">💡</div>
+      <h1 class="brand-title">Sorting Playground</h1>
+    </div>
+  </header>
+
+  <main class="content layout">
+    <section id="homeIntro" class="card pop-in" style="padding:22px;max-width:900px;margin-inline:auto;width:100%">
+      <h2 style="margin:0 0 8px;font-size:26px">Sorting Algorithms</h2>
+      <p style="margin:8px 0 0;color:var(--muted)">Sorting algorithms are used to sort a data structure according to a specific order relationship, such as numerical order or lexicographical order.</p>
+      <p style="margin:8px 0 0;color:var(--muted)">This operation is one of the most important and widespread in computer science. For a long time, new methods have been developed to make this procedure faster and faster.</p>
+      <p style="margin:8px 0 0;color:var(--muted)">There are currently hundreds of different sorting algorithms, each with its own specific characteristics. They are classified according to two metrics: space complexity and time complexity.</p>
+      <p style="margin:8px 0 0;color:var(--muted)">Those two kinds of complexity are represented with asymptotic notations, mainly with the symbols O, Θ, Ω, representing respectively the upper bound, the tight bound, and the lower bound of the algorithm's complexity, specifying in brackets an expression in terms of n, the number of the elements of the data structure.</p>
+      <p style="margin:12px 0 6px;color:var(--muted);font-weight:700">Most of them fall into two categories:</p>
+      <ul style="margin:0 0 6px 18px;color:var(--muted)">
+        <li><strong>Logarithmic</strong> — The complexity is proportional to the binary logarithm (i.e to the base 2) of n. An example of a logarithmic sorting algorithm is Quick sort, with space and time complexity O(n × log n).</li>
+        <li><strong>Quadratic</strong> — The complexity is proportional to the square of n. An example of a quadratic sorting algorithm is Bubble sort, with a time complexity of O(n2).</li>
+      </ul>
+      <p style="margin:8px 0 0;color:var(--muted)">Space and time complexity can also be further subdivided into 3 different cases: best case, average case and worst case.</p>
+      <p style="margin:8px 0 0;color:var(--muted)">Sorting algorithms can be difficult to understand and it's easy to get confused. We believe visualizing sorting algorithms can be a great way to better understand their functioning while having fun!</p>
+      <div class="center" style="margin-top:18px">
+        <button id="openSorting" class="btn primary cta-large">Sorting ▶</button>
+      </div>
+    </section>
+    <div id="infoFooter" class="info-footer">
+      <div class="info-bar">Name- Mitra Sarkar, Department- B.Tech CSE, Roll No- UG/SOET/30/24/039</div>
+    </div>
+    
+
+    <section class="algo-panel swipe-up hidden">
+       <!-- Note: floating/info panel moved below visualization (replaced C implementation card) -->
+ 
+       <!-- Card 1: Visualization + Controls -->
+       <div class="card" style="padding:16px">
+         <h2 id="algoTitle" class="algo-title">Bubble Sort</h2>
+         <p id="algoDesc" style="margin:6px 0;color:var(--muted)"></p>
+         <ul id="algoComplex" style="margin:6px 0;color:var(--muted);padding-left:18px;"></ul>
+         <div class="viz stage">
+           <div class="stage-inner">
+             <div id="bars" class="bars" aria-live="polite" aria-label="Sorting bars"></div>
+           </div>
+         </div>
+         <div class="actions center" style="margin:12px 0 10px">
+          <button id="generate" class="btn primary">Shuffle</button>
+          <button id="sort" class="btn accent">Sort</button>
+        </div>
+        <div class="controls-row" style="justify-content:center; gap:16px">
+          <label for="size" class="label">Size</label>
+          <input id="size" type="range" min="5" max="20" value="10" class="range">
+          <span id="sizeLabel" class="speed-label">10</span>
+          <label for="speed" class="label">Speed</label>
+          <input id="speed" type="range" min="1" max="200" value="70" class="range">
+          <span id="speedLabel" class="speed-label">~</span>
+        </div>
+        <div class="legend" style="justify-content:center">
+          <span class="chip compare">Compare</span>
+          <span class="chip swap">Swap</span>
+          <span class="chip pivot">Pivot</span>
+          <span class="chip merged">Merged</span>
+          <span class="chip sorted">Sorted</span>
+        </div>
+       </div>
+ 
+       <!-- Card 3: Code -->
+       <div class="card" style="padding:16px; display:flex; justify-content:center;">
+         <div id="floatingInfo" class="floating-bar" aria-hidden="false">
+           <div class="float-left">
+             <h4 id="floatTitle">Algorithm</h4>
+             <div id="floatDesc">
+               <!-- Ten lines injected by script -->
+             </div>
+           </div>
+           <div class="float-right">
+             <h4 style="margin-top:0">Time Complexity</h4>
+             <div id="floatComplex">
+               <!-- Complexity table injected by script -->
+             </div>
+           </div>
+         </div>
+       </div>
+     </section>
+   </main>
+ 
+   <script src="script.js"></script>
+   <script>
+     // Floating info content (10-line descriptions + complexity table) per algorithm
+     (function(){
+       const desc = {
+         bubble: [
+           "Bubble Sort repeatedly steps through the list,",
+           "compares adjacent elements and swaps them if out of order.",
+           "It 'bubbles' larger elements toward the end on each pass.",
+           "Simple and stable, useful for teaching and tiny arrays.",
+           "Per-pass work reduces as the largest elements settle.",
+           "Has poor performance on large lists (quadratic).",
+           "Space usage is minimal — in-place algorithm.",
+           "Can be optimized with early exit if no swaps occur.",
+           "Easy to implement and visualize with comparisons/swaps.",
+           "Not recommended for production sorting of big arrays."
+         ],
+         insertion: [
+           "Insertion Sort builds a sorted prefix by inserting elements",
+           "one at a time into their correct position among previous items.",
+           "Efficient for small or nearly-sorted lists.",
+           "Works in-place and is stable (keeps equal keys order).",
+           "Shifts elements to make room for the key at each step.",
+           "Best case is linear when the array is already nearly sorted.",
+           "Average and worst cases are quadratic O(n²).",
+           "Very low-overhead algorithm useful in hybrid sorts.",
+           "Good for online sorting where elements arrive over time.",
+           "Often used as a base case sorter in recursive algorithms."
+         ],
+         selection: [
+           "Selection Sort repeatedly selects the minimum item",
+           "from the unsorted portion and swaps it to the front.",
+           "Does a fixed number of comparisons regardless of initial order.",
+           "Performs minimal swaps — useful when writes are expensive.",
+           "Not stable in basic form (can be made stable with effort).",
+           "Time complexity remains quadratic for all cases.",
+           "Simple to implement but inefficient for large arrays.",
+           "Space usage is constant, operates in-place.",
+           "Predictable memory access patterns and few swaps.",
+           "Primarily of educational value and for tiny datasets."
+         ],
+         quick: [
+           "Quick Sort partitions the array around a pivot element,",
+           "then recursively sorts partitions on each side.",
+           "Average-case is O(n log n); very efficient in practice.",
+           "In-place variants use constant extra space for partitioning.",
+           "Worst-case O(n²) occurs for poor pivot choices (sorted input).",
+           "Randomized pivot or median-of-three reduces worst-case risk.",
+           "Not stable in-place unless modified (stability loses efficiency).",
+           "Excellent cache locality and low constant factors.",
+           "Often used as the default general-purpose sort in libraries.",
+           "Combines well with insertion sort for small partitions."
+         ],
+         merge: [
+           "Merge Sort divides the array, sorts each half, and merges.",
+           "A stable divide-and-conquer algorithm with guaranteed O(n log n).",
+           "Uses auxiliary arrays during the merge step (extra space needed).",
+           "Excellent worst-case performance and stability characteristics.",
+           "Merging is the core step where elements are compared and copied.",
+           "Performs well for large datasets and linked lists (stable).",
+           "Requires additional memory proportional to input size.",
+           "Easily parallelizable because halves are independent.",
+           "Often used where stability and predictable time are important.",
+           "Commonly used as a building block for external sorting."
+         ]
+       };
+
+       const complex = {
+         bubble: {best:'O(n)', avg:'O(n²)', worst:'O(n²)', space:'O(1)'},
+         insertion: {best:'O(n)', avg:'O(n²)', worst:'O(n²)', space:'O(1)'},
+         selection: {best:'O(n²)', avg:'O(n²)', worst:'O(n²)', space:'O(1)'},
+         quick: {best:'O(n log n)', avg:'O(n log n)', worst:'O(n²)', space:'O(log n)'},
+         merge: {best:'O(n log n)', avg:'O(n log n)', worst:'O(n log n)', space:'O(n)'}
+       };
+
+       function renderComplexTable(key){
+         const c = complex[key] || {};
+         return `<table aria-hidden="true"><thead><tr><th>Case</th><th>Complexity</th></tr></thead>
+           <tbody>
+             <tr><td>Best</td><td>${c.best||'—'}</td></tr>
+             <tr><td>Average</td><td>${c.avg||'—'}</td></tr>
+             <tr><td>Worst</td><td>${c.worst||'—'}</td></tr>
+             <tr><td>Space</td><td>${c.space||'—'}</td></tr>
+           </tbody></table>`;
+       }
+
+       function updateFloating(key){
+         const title = document.getElementById('floatTitle');
+         const descEl = document.getElementById('floatDesc');
+         const compEl = document.getElementById('floatComplex');
+         if(!title || !descEl || !compEl) return;
+         title.textContent = (key||'').replace(/^\w/, c=>c.toUpperCase()) + ' Sort';
+         const lines = desc[key] || [];
+         descEl.innerHTML = lines.slice(0,10).map(l => `<p>${l}</p>`).join('');
+         compEl.innerHTML = renderComplexTable(key);
+       }
+
+       // Hook nav buttons to update floating bar
+       document.querySelectorAll('.nav-item').forEach(btn=>{
+         btn.addEventListener('click', ()=> updateFloating(btn.getAttribute('data-algo')));
+       });
+       // Also update when "openSorting" is clicked (panel appears)
+       document.getElementById('openSorting')?.addEventListener('click', ()=> {
+         // default to bubble if none selected
+         const active = document.querySelector('.nav-item.active')?.getAttribute('data-algo') || 'bubble';
+         updateFloating(active);
+       });
+       // initial render
+       updateFloating('bubble');
+     })();
+   </script>
+  </body>
+ </html>
+
+
